@@ -22,6 +22,30 @@ window.FORMIDABLE = {
   chariowDomaine: "",                   // inutilisé pour les bracelets (produits physiques)
   produits: [
     {
+      id: "coffret-perles-montre",
+      nom: "Perle et montre assorties",
+      categorie: "coffret",
+      prix: 3500,
+      couleur: "au-choix",
+      couleurTexte: "Au choix : rose, violet, bleu ciel ou autre couleur sur demande",
+      stock: "en-stock",
+      badge: "Nouvelle collection",
+      populaire: true,
+      photos: ["coffret-rose-2.jpg", "coffret-rose-1.jpg", "coffret-violet-1.jpg", "coffret-bleu-1.jpg", "coffret-bleu-2.jpg", "coffret-bleu-3.jpg"],
+      court: "Bracelets en perles cristal et montre assortie, dans la couleur de ton choix.",
+      description: "La nouvelle collection FORMIDABLE : des bracelets en perles cristal ornés de breloques, accompagnés d'une montre assortie à la même couleur. Rose, violet, bleu ciel… choisis ta couleur, on compose ton coffret. Le cadeau parfait, ou le plaisir de s'offrir un ensemble complet.",
+      matieres: [
+        ["Bracelets", "Perles cristal avec breloques fantaisie"],
+        ["Montre", "Assortie à la couleur des bracelets"],
+        ["Présentation", "En coffret, prêt à offrir"]
+      ],
+      initiales: 0,
+      composition: ["Rose", "Violet", "Bleu ciel", "Autre couleur (à préciser sur WhatsApp)"],
+      choixLabel: "Couleur du coffret",
+      choixPrefixe: "couleur ",
+      chariow: ""
+    },
+    {
       id: "shamballa-initiale",
       nom: "Shamballa Initiale",
       categorie: "shamballa",

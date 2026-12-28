@@ -2,7 +2,7 @@
 (function(){
   const F = window.FORMIDABLE; if(!F) return;
   const P = F.produits;
-  const CAT = {classic:"FORMIDABLE Classic", shamballa:"FORMIDABLE Shamballa", stones:"FORMIDABLE Stones", duo:"FORMIDABLE Duo"};
+  const CAT = {classic:"FORMIDABLE Classic", shamballa:"FORMIDABLE Shamballa", stones:"FORMIDABLE Stones", duo:"FORMIDABLE Duo", coffret:"FORMIDABLE Coffret"};
   const DISPO = {"en-stock":"En stock","sur-commande":"Sur commande","epuise":"Épuisé"};
   const racine = document.body.dataset.racine || "/";
   const img = f => racine + "assets/img/" + f;
@@ -155,7 +155,7 @@
         <div class="dispo ${p.stock}" style="font-size:14px;margin-top:6px">● ${DISPO[p.stock]}</div>
         <p class="desc">${esc(p.description)}</p>
         ${p.initiales?`<div class="champ"><span class="lbl">${p.initiales>1?"Vos deux initiales":"Votre initiale"}</span><div class="choix-lettres">${sel(1)}${p.initiales>1?sel(2):""}</div></div>`:""}
-        ${p.composition?`<div class="champ"><label for="compo">Composition du duo</label><select id="compo">${p.composition.map(c=>`<option>${esc(c)}</option>`).join("")}</select></div>`:""}
+        ${p.composition?`<div class="champ"><label for="compo">${esc(p.choixLabel||"Composition du duo")}</label><select id="compo">${p.composition.map(c=>`<option>${esc(c)}</option>`).join("")}</select></div>`:""}
         <div class="champ"><span class="lbl">Taille</span><p>Ajustable grâce au nœud coulissant.</p></div>
         <div class="champ"><span class="lbl">Quantité</span><div class="qte"><button type="button" id="qMoins" aria-label="Moins">−</button><output id="qVal">1</output><button type="button" id="qPlus" aria-label="Plus">+</button></div></div>
         <div class="actions-fiche">
@@ -164,11 +164,11 @@
           ${FP?`<button class="btn bronze" type="button" id="payerP" ${p.stock==="epuise"?"disabled":""}>Payer en ligne maintenant</button>`:(p.chariow && F.chariowDomaine?`<button class="btn bronze js-pay" type="button">Payer en ligne (Mobile Money / carte)</button>`:"")}
         </div>
         <p class="paie-note">${FP?"Paie maintenant en ligne, ou commande sur WhatsApp et paie à la livraison.":"Commande sur WhatsApp, paiement à la livraison."}</p>
-        <dl class="matieres">${p.matieres.map(m=>`<div><dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd></div>`).join("")}<div><dt>Couleur</dt><dd>${p.couleur==="noir"?"Noir":"Marron miel"}</dd></div></dl>
+        <dl class="matieres">${p.matieres.map(m=>`<div><dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd></div>`).join("")}<div><dt>Couleur</dt><dd>${esc(p.couleurTexte||(p.couleur==="noir"?"Noir":"Marron miel"))}</dd></div></dl>
         <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h13l5 5v5h-3"/><path d="M3 7v10h2"/><circle cx="8" cy="17" r="2"/><circle cx="18" cy="17" r="2"/><path d="M10 17h6"/></svg> Livraison au Bénin. Frais et délai confirmés sur WhatsApp avant validation de votre commande.</p>
       </div>`;
     const fil=$("#filNom"); if(fil) fil.textContent=p.nom;
-    let qte=1; const opt=()=>{ const o=[]; if(p.initiales){ o.push((p.initiales>1?"initiales ":"initiale ")+[1,2].slice(0,p.initiales).map(n=>$("#ini"+n).value).join(" + ")); } if(p.composition) o.push($("#compo").value); return o.join(", "); };
+    let qte=1; const opt=()=>{ const o=[]; if(p.initiales){ o.push((p.initiales>1?"initiales ":"initiale ")+[1,2].slice(0,p.initiales).map(n=>$("#ini"+n).value).join(" + ")); } if(p.composition) o.push((p.choixPrefixe||"")+$("#compo").value); return o.join(", "); };
     const ligneF=()=>"• "+p.nom+(opt()?" ("+opt()+")":"")+" × "+qte+" — "+fcfa(p.prix*qte);
     const majWA=()=>{ $("#qVal").textContent=qte; $("#cmdWA").href = lienWA(msgLivraison([ligneF()], p.prix*qte)); };
     const bp=$("#payerP"); if(bp) bp.onclick=()=>ouvrirPaiement([ligneF()], p.prix*qte);
