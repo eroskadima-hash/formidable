@@ -156,7 +156,7 @@
         <p class="desc">${esc(p.description)}</p>
         ${p.initiales?`<div class="champ"><span class="lbl">${p.initiales>1?"Vos deux initiales":"Votre initiale"}</span><div class="choix-lettres">${sel(1)}${p.initiales>1?sel(2):""}</div></div>`:""}
         ${p.composition?`<div class="champ"><label for="compo">${esc(p.choixLabel||"Composition du duo")}</label><select id="compo">${p.composition.map(c=>`<option>${esc(c)}</option>`).join("")}</select></div>`:""}
-        <div class="champ"><span class="lbl">Taille</span><p>Ajustable grâce au nœud coulissant.</p></div>
+        <div class="champ"><span class="lbl">Taille</span><p>${esc(p.taille||"Ajustable grâce au nœud coulissant.")}</p></div>
         <div class="champ"><span class="lbl">Quantité</span><div class="qte"><button type="button" id="qMoins" aria-label="Moins">−</button><output id="qVal">1</output><button type="button" id="qPlus" aria-label="Plus">+</button></div></div>
         <div class="actions-fiche">
           <a class="btn wa" id="cmdWA" href="#" target="_blank" rel="noopener">${ICON_WA} Commander sur WhatsApp</a>

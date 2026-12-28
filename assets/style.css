@@ -293,3 +293,21 @@ body.bloque{overflow:hidden}
 .nv-teintes .autre{background:transparent;border-style:dashed}
 .nv-teintes .autre::before{display:none}
 @media (max-width:900px){.nv{grid-template-columns:minmax(0,1fr);gap:34px}.nv-txt{order:-1}}
+
+/* Correctifs mobile : galerie produit complète et non rognée */
+.fiche>*{min-width:0}
+.galerie{min-width:0}
+.galerie .principale{aspect-ratio:auto;display:flex;align-items:center;justify-content:center}
+.galerie .principale img{width:100%;height:auto;max-height:min(82vh,780px);object-fit:contain}
+.vignettes{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.vignettes::-webkit-scrollbar{display:none}
+.vignettes button{flex:none}
+@media (max-width:860px){.fiche{grid-template-columns:minmax(0,1fr)}.vignettes button{width:64px;height:80px}}
+
+/* Nouvelle collection sur mobile : photos entières, à faire défiler */
+@media (max-width:900px){
+  .nv-photos{display:flex;gap:12px;aspect-ratio:auto;max-width:none;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding:4px 18px 10px;scrollbar-width:none}
+  .nv-photos::-webkit-scrollbar{display:none}
+  .nv-p{flex:none;width:72%;aspect-ratio:auto;border-radius:22px !important;scroll-snap-align:center;border-width:4px}
+  .nv-p img{height:auto;object-fit:contain}
+}
