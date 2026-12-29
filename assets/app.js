@@ -147,7 +147,7 @@
     const sel = n => `<select id="ini${n}" aria-label="Initiale ${n}">${lettres.map(l=>`<option>${l}</option>`).join("")}</select>`;
     fiche.innerHTML = `
       <div class="galerie"><div class="principale"><img id="photoP" src="${img(p.photos[0])}" alt="${esc(p.nom)}" width="900" height="1125"></div>
-        ${p.photos.length>1?`<div class="vignettes">${p.photos.map((ph,i)=>`<button type="button" data-ph="${ph}" aria-current="${i===0}" aria-label="Photo ${i+1}"><img src="${img(ph)}" alt=""></button>`).join("")}</div>`:""}</div>
+        ${p.photos.length>1?`<div class="vignettes">${p.photos.map((ph,i)=>`<button type="button" data-ph="${ph}" aria-current="${i===0}" aria-label="Photo ${i+1}"><img src="${img(ph)}" alt=""></button>`).join("")}</div>`:""}${p.video?`<div class="tuto-fiche"><p class="eyebrow">Tuto outfit</p><video src="${racine}assets/vid/${p.video}" poster="${racine}assets/vid/${p.video.replace(/\.mp4$/,".jpg")}" muted autoplay loop playsinline preload="metadata"></video></div>`:""}</div>
       <div class="infos-p">
         <p class="eyebrow">${CAT[p.categorie]}</p>
         <h1 style="margin-top:8px">${esc(p.nom)}</h1>

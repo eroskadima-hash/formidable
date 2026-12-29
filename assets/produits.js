@@ -42,6 +42,7 @@ window.FORMIDABLE = {
       initiales: 0,
       composition: ["Rose", "Violet", "Bleu ciel", "Autre couleur (à préciser sur WhatsApp)"],
       taille: "Adaptée à ton poignet : indique ton tour de poignet sur WhatsApp si besoin.",
+      video: "tuto-outfit.mp4",
       choixLabel: "Couleur du coffret",
       choixPrefixe: "couleur ",
       chariow: ""
